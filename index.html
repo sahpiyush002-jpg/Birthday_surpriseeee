@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>A Gift For RANI 💝</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:100%;height:100%;font-family:'Poppins',sans-serif;background:#c0392b;overflow:hidden;}
+.page{display:none;width:100vw;height:100vh;flex-direction:column;align-items:center;justify-content:center;position:fixed;top:0;left:0;overflow:hidden;}
+.page.active{display:flex;animation:pgIn .55s cubic-bezier(.22,1,.36,1) both;}
+@keyframes pgIn{from{opacity:0;transform:scale(.96) translateY(14px);}to{opacity:1;transform:none;}}
+.red-bg{background:radial-gradient(ellipse at 50% 40%,#e8453c 0%,#c0392b 55%,#8e1a12 100%);}
+.petal{position:fixed;pointer-events:none;z-index:0;opacity:0;animation:petalFall linear infinite;}
+@keyframes petalFall{0%{opacity:0;transform:translateY(-20px) rotate(0deg);}10%{opacity:.5;}90%{opacity:.1;}100%{opacity:0;transform:translateY(105vh) rotate(360deg);}}
+.next-btn{background:rgba(10,10,30,.88);color:white;border:1px solid rgba(255,255,255,.25);padding:11px 30px;border-radius:10px;font-family:'Nunito',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:2.5px;text-transform:uppercase;cursor:pointer;transition:all .22s;box-shadow:0 4px 18px rgba(0,0,0,.4);}
+.next-btn:hover{background:rgba(25,25,55,.96);transform:translateY(-2px);}
+.back-link{position:absolute;bottom:16px;left:16px;background:rgba(0,0,0,.22);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.2);padding:7px 18px;border-radius:50px;font-size:.72rem;cursor:pointer;font-family:'Nunito',sans-serif;}
+#page-lock{flex-direction:column;gap:28px;padding:24px;}
+.polaroid-lock{position:relative;background:white;padding:8px 8px 38px;box-shadow:8px 14px 52px rgba(0,0,0,.55);transform:rotate(-4deg);width:min(200px,55vw);}
+.lock-img{width:100%;height:min(220px,50vw);object-fit:cover;display:block;}
+.pbox{width:44px;height:44px;border:2px solid rgba(255,255,255,.55);border-radius:12px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;transition:all .22s;}
+.pbox.filled{background:rgba(255,255,255,.94);box-shadow:0 0 18px rgba(255,255,255,.5);}
+.pbox.filled::after{content:'';width:15px;height:15px;background:#c0392b;border-radius:50%;}
+.kkey{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.45);color:white;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.cam-scene{position:relative;width:min(340px,86vw);height:min(400px,75vw);}
+.polaroid-out{position:absolute;left:50%;transform:translateX(-50%);bottom:36%;width:38%;background:white;padding:5px 5px 24px;box-shadow:3px 8px 28px rgba(0,0,0,.5);z-index:20;clip-path:inset(92% 0 0 0);}
+.polaroid-out.shoot{animation:ejectDown 2s cubic-bezier(.22,1,.36,1) forwards;}
+@keyframes ejectDown{0%{clip-path:inset(92% 0 0 0);bottom:36%;}100%{clip-path:inset(0% 0 0 0);bottom:52%;left:4%;transform:translateX(0%) rotate(-10deg);}}
+.flash-overlay{position:fixed;inset:0;background:white;opacity:0;pointer-events:none;z-index:999;}
+.flash-overlay.flash{animation:doFlash .35s ease forwards;}
+@keyframes doFlash{0%{opacity:0;}18%{opacity:.9;}100%{opacity:0;}}
+.letter-card{background:#fefcfa;box-shadow:0 20px 50px rgba(90,30,20,.2);width:100%;max-width:560px;}
+.gallery-photo{background:white;padding:8px 8px 32px;box-shadow:6px 14px 40px rgba(0,0,0,.58);width:min(160px,40vw);}
+</style>
+</head>
+<body>
+
+<div id="petals-c"></div>
+<div class="flash-overlay" id="flash"></div>
+
+<div class="page red-bg active" id="page-lock">
+  <div class="polaroid-lock">
+    <img class="lock-img" src="photo1.png">
+    <div style="font-family:'Dancing Script';text-align:center;padding-top:10px;">✨ for rani ✨</div>
+  </div>
+  <div style="text-align:center;">
+    <div style="color:white;margin-bottom:10px;letter-spacing:2px;font-size:.8rem;">ENTER PASSCODE</div>
+    <div class="passcode-boxes" style="display:flex;gap:12px;justify-content:center;margin-bottom:20px;">
+      <div class="pbox" id="pb0"></div><div class="pbox" id="pb1"></div><div class="pbox" id="pb2"></div><div class="pbox" id="pb3"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px;">
+      <button class="kkey" onclick="press(1)">1</button><button class="kkey" onclick="press(2)">2</button><button class="kkey" onclick="press(3)">3</button>
+      <button class="kkey" onclick="press(4)">4</button><button class="kkey" onclick="press(5)">5</button><button class="kkey" onclick="press(6)">6</button>
+      <button class="kkey" onclick="press(7)">7</button><button class="kkey" onclick="press(8)">8</button><button class="kkey" onclick="press(9)">9</button>
+      <div style="width:58px"></div><button class="kkey" onclick="press(0)">0</button><button class="kkey" onclick="del()">⌫</button>
+    </div>
+  </div>
+</div>
+
+<div class="page red-bg" id="page-camera">
+  <div style="color:white;font-family:'Playfair Display';font-style:italic;text-align:center;margin-bottom:20px;">Wow, that looks so beautiful on you 😍</div>
+  <div class="cam-scene">
+    <div class="polaroid-out" id="polaroid-out"><img src="photo2.png"><div style="font-family:'Dancing Script';text-align:center;font-size:10px;">rani 💕</div></div>
+    <svg viewBox="0 0 320 280"><rect x="24" y="68" width="272" height="180" rx="28" fill="#28b8b0"/><circle cx="176" cy="168" r="66" fill="#111"/></svg>
+  </div>
+  <button class="next-btn" id="shoot-btn" onclick="shoot()">📸 Take a Picture!</button>
+  <button class="next-btn" id="cam-next" style="display:none;" onclick="goTo('page-reveal')">NEXT →</button>
+</div>
+
+<div class="page red-bg" id="page-reveal">
+  <div style="color:white;font-family:'Dancing Script';font-size:2.5rem;text-align:center;margin-bottom:20px;">who is this<br>beautiful girl 😍<br>rani 💕</div>
+  <div style="background:white;padding:10px 10px 46px;box-shadow:10px 18px 60px rgba(0,0,0,0.5);transform:rotate(2.5deg);"><img src="photo2.png" style="width:200px;"></div>
+  <button class="next-btn" style="margin-top:20px;" onclick="goTo('page-hub')">NEXT →</button>
+</div>
+
+<div class="page red-bg" id="page-hub">
+  <h1 style="color:white;font-family:'Dancing Script';font-size:3rem;">Gifts for rani</h1>
+  <div style="display:flex;gap:40px;margin-top:40px;">
+    <button onclick="goTo('page-letter')" style="background:none;border:none;font-size:60px;cursor:pointer;">💌</button>
+    <button onclick="goTo('page-gallery')" style="background:none;border:none;font-size:60px;cursor:pointer;">📸</button>
+  </div>
+</div>
+
+<div class="page" id="page-letter" style="background:#f9f0eb; overflow-y:auto;">
+  <div style="padding:40px 20px;">
+    <div style="background:white;padding:30px;box-shadow:0 10px 30px rgba(0,0,0,0.1);max-width:500px;text-align:center;">
+      <h2 style="font-family:'Dancing Script';color:#a83030;font-size:2rem;">My love, Rani,</h2>
+      <p style="font-family:'Cormorant Garamond';line-height:1.8;margin-top:20px;color:#5c3a30;">Ever since you came into my life, everything feels brighter. Your smile lights up every room. I carry you in my heart always. You are my everything. 🌸</p>
+      <p style="font-family:'Dancing Script';margin-top:30px;font-size:1.4rem;color:#a83030;">— your love, forever 💕</p>
+    </div>
+    <button class="next-btn" style="margin:20px auto; display:block;" onclick="goTo('page-hub')">BACK TO HUB</button>
+  </div>
+</div>
+
+<div class="page" id="page-gallery" style="background:#0a0a18;">
+  <h2 style="font-family:'Dancing Script';color:#8dd3f7;font-size:2.5rem;margin-bottom:30px;">Best Moments, Rani!</h2>
+  <div style="display:flex;gap:15px;">
+    <div class="gallery-photo" style="transform:rotate(-5deg);"><img src="photo5.png" style="width:100%;"><div style="font-family:'Dancing Script';text-align:center;padding:5px;">forever 💙</div></div>
+    <div class="gallery-photo"><img src="photo6.png" style="width:100%;"><div style="font-family:'Dancing Script';text-align:center;padding:5px;">together 💕</div></div>
+  </div>
+  <button class="next-btn" style="margin-top:40px;" onclick="goTo('page-hub')">BACK TO HUB</button>
+</div>
+
+<script>
+const CORRECT = '2009';
+let pin = '';
+function goTo(id) { document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+function press(n) {
+  if(pin.length < 4) {
+    pin += n;
+    for(let i=0; i<4; i++) document.getElementById('pb'+i).classList.toggle('filled', i < pin.length);
+    if(pin.length === 4) setTimeout(() => { if(pin === CORRECT) { goTo('page-camera'); pin=''; } else { pin = ''; alert('Wrong!'); } }, 300);
+  }
+}
+function del() { pin = pin.slice(0, -1); for(let i=0; i<4; i++) document.getElementById('pb'+i).classList.toggle('filled', i < pin.length); }
+function shoot() {
+  document.getElementById('flash').classList.add('flash');
+  document.getElementById('polaroid-out').classList.add('shoot');
+  document.getElementById('shoot-btn').style.display = 'none';
+  setTimeout(() => { document.getElementById('cam-next').style.display = 'block'; }, 2000);
+}
+const petalsC = document.getElementById('petals-c');
+for(let i=0; i<20; i++) {
+  const p = document.createElement('span'); p.className='petal'; p.textContent='🌸';
+  p.style.left = Math.random()*100 + '%'; p.style.animationDuration = (8+Math.random()*10)+'s';
+  petalsC.appendChild(p);
+}
+</script>
+</body>
+</html>
+
